@@ -280,3 +280,5 @@ Returns the latest 6 months of grouped income and expense totals for the authent
 - Record creation is restricted to `Admin`
 - Some response messages contain small spelling inconsistencies from the current implementation
 - There is no automated test coverage yet
+
+## postman APIs Link:https://muramneelima8-1757960.postman.co/workspace/Muram-Neelima's-Workspace~70adcb01-cb6e-46fd-8816-a0026075010f/collection/53772113-f1eb1b92-0018-492a-9c93-fb44d78b2959?action=share&source=copy-link&creator=53772113

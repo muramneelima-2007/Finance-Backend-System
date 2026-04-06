@@ -1,0 +1,528 @@
+{
+  "info": {
+    "_postman_id": "f1eb1b92-0018-492a-9c93-fb44d78b2959",
+    "name": "Finance Tracker APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53772113",
+    "_collection_link": "https://go.postman.co/collection/53772113-f1eb1b92-0018-492a-9c93-fb44d78b2959?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login API",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"admin123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/login/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "login",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create User API",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"Muram Neelima\",\n  \"email\": \"neelima@gmail.com\",\n  \"role\": \"Admin\",\n  \"password\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/users/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Record API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"recordDetails\": {\r\n    \"amount\": 100,\r\n    \"type\": \"expense\",\r\n    \"category\": \"Food\",\r\n    \"date\": \"2026-03-15\",\r\n    \"note\": \"Food expenses\"\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/records/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Records API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Record API",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"amount\": 1500,\r\n  \"type\": \"expense\",\r\n  \"category\": \"food\",\r\n  \"date\": \"2026-04-05\",\r\n  \"note\": \"Updated food\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/records/16",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "16"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Soft Delete Record API",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/16",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "16"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Restore Record API",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/restore/16/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "restore",
+            "16",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filter Records By type API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/filter?type=income",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "filter"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "income"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filter Records By Category API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/filter?category=salary",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "filter"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "salary"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filter Records By Date API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/filter?date=2026-04-05",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "filter"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-04-05"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Total Income API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/income/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "income",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Total Expense API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/expense/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "expense",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Net Balance API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/balance/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "balance",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Category Wise Records API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/category/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "category",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recent Records Activity API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/recent",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "recent"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Monthly Analysis API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/records/monthlyAnalysis/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records",
+            "monthlyAnalysis",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Users List API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <your_token_here>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/users/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
